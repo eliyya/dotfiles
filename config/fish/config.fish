@@ -45,6 +45,7 @@ alias sc="paru -Sc"
 alias Sc="paru -Sc"
 alias c="clear && fastfetch"
 alias fetch="clear && fastfetch"
+alias clear="clear && fastfetch"
 
 alias neofetch="fastfetch"
 alias waybar="$HOME/.config/waybar/launch.sh"
@@ -88,3 +89,15 @@ starship init fish | source
 set -gx EDITOR code
 
 fish_add_path /home/deridray/.spicetify
+
+zoxide init fish | source
+
+# pnpm
+set -gx PNPM_HOME "/home/eli/.local/share/pnpm"
+if not string match -q -- $PNPM_HOME $PATH
+  set -gx PATH "$PNPM_HOME" $PATH
+end
+# pnpm end
+
+# opencode
+fish_add_path /home/eli/.opencode/bin

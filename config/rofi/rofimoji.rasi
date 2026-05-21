@@ -1,0 +1,83 @@
+/**
+ * Rofimoji Theme
+ * Minimal + limpio para emojis
+ */
+
+configuration {
+    show-icons:                 false;
+}
+
+/*****----- Importa tus colores -----*****/
+@import ".config/rofi/shared/colors.rasi"
+@import ".config/rofi/shared/fonts.rasi"
+
+/*****----- Global -----*****/
+* {
+    selected:       @primary;
+    background:     @surface;
+    foreground:     @on-surface;
+
+    border-color:   @primary;
+
+    background-color: @background;
+    text-color:       @foreground;
+}
+
+/*****----- Ventana -----*****/
+window {
+    location:        center;
+    anchor:          center;
+    width:           600px;
+    border:          2px;
+    border-radius:   20px;
+    border-color:    @selected;
+    background-color:@background;
+}
+
+/*****----- Caja principal -----*****/
+mainbox {
+    spacing:         10px;
+    padding:         20px;
+    children:        [ "inputbar", "listview" ];
+}
+
+/*****----- Input -----*****/
+inputbar {
+    spacing:         10px;
+    padding:         10px;
+    background-color:@background-alt;
+    border-radius:   15px;
+}
+
+/* Icono */
+textbox-prompt-colon {
+    str:             "😊";
+    padding:         8px 12px;
+    border-radius:   100%;
+    background-color:@primary;
+    text-color:      @on-primary;
+}
+
+/* Texto */
+prompt {
+    padding:         8px;
+    text-color:      @foreground;
+}
+
+/*****----- Lista -----*****/
+listview {
+    lines:           8;
+    spacing:         6px;
+    scrollbar:       false;
+}
+
+/*****----- Elementos -----*****/
+element {
+    padding:         10px;
+    border-radius:   12px;
+}
+
+element selected {
+    background-color:@primary;
+    text-color:      @on-primary;
+}

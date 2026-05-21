@@ -124,7 +124,7 @@ alias ..="cd .."
 alias ...="cd ../.."
 alias connect="ssh owodray@192.168.0.107"
 alias upd="sudo nano /opt/discord/resources/build_info.json"
-
+alias cat=bat
 # Case-insensitive completion
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 
@@ -137,3 +137,5 @@ export VIRTUAL_ENV_DISABLE_PROMPT=1
 fastfetch
 alias ayugram='/usr/bin/AyuGram'
 export PATH=/home/deridray/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/bin:/var/lib/flatpak/exports/bin:/usr/lib/jvm/default/bin:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl
+
+. "$HOME/.local/share/../bin/env"

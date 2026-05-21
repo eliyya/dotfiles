@@ -83,7 +83,7 @@ if [ -d "$DOTDIR" ]; then
             mv "$HOME/.local/bin" "$HOME/.local/bin.backup"
         fi
 
-        stow -v -d "$LOCAL_SRC" -t "$HOME/.local" local
+        stow -v -d "$LOCAL_SRC" -t "$HOME/.local" .
         echo "✅ .local files linked"
     else
         echo "ℹ️ directory $LOCAL_SRC not found, skipping"
