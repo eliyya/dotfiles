@@ -1,0 +1,6 @@
+[Unit]
+Description=Check for and install Google Chrome AUR updates
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/update-google-chrome-weekly

@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+set +e
+update="$(/usr/bin/yay -Qu google-chrome 2>&1)"
+status=$?
+set -e
+if [[ -z "$update" && "$status" -ne 0 ]]; then
+    exit 0
+fi
+if [[ "$status" -ne 0 ]]; then
+    printf '%s\n' "$update" >&2
+    exit "$status"
+fi
+if [[ -z "$update" ]]; then exit 0; fi
+
+workdir="$(/usr/bin/mktemp -d "$HOME/.cache/google-chrome-weekly.XXXXXX")"
+trap '/usr/bin/rm -rf "$workdir"' EXIT
+
+cd "$workdir"
+/usr/bin/yay -G google-chrome
+cd "$workdir/google-chrome"
+/usr/bin/makepkg --syncdeps --noconfirm --cleanbuild
+package="$(/usr/bin/makepkg --packagelist | /usr/bin/tail -n 1)"
+
+/usr/bin/notify-send "Actualización de Chrome" "Se preparó una actualización. Autoriza la instalación en el diálogo de Polkit."
+/usr/bin/pkexec /usr/bin/pacman -U --noconfirm "$package"
+/usr/bin/notify-send "Chrome actualizado" "$(/usr/bin/google-chrome-stable --version)"

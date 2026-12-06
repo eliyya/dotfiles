@@ -1,0 +1,11 @@
+[Unit]
+Description=Check for Google Chrome updates weekly
+
+[Timer]
+OnCalendar=Mon *-*-* 10:00:00
+Persistent=true
+RandomizedDelaySec=15m
+Unit=google-chrome-update.service
+
+[Install]
+WantedBy=timers.target

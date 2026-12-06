@@ -33,6 +33,7 @@ echo "installing drivers and libraries..."
 paru -Syu --needed base-devel git cmake ninja wget zenity udiskie bluez blueman pipewire wireplumber pipewire-pulse pipewire-alsa pamixer mpd xdg-desktop-portal xdg-desktop-portal-hyprland xwaylandvideobridge networkmanager btrfs-progs ntfs-3g gvfs gvfs-dnssd cliphist wl-clipboard ffmpeg tar unzip 7zip jq poppler fd ripgrep ripdrag fzf zoxide resvg imagemagick libqalculate aubio libcava evolution-data-server luarocks playerctl openssh
 echo "installing themes and fonts..."
 paru -Syu --needed tokyonight-gtk-theme-git adw-gtk-theme noto-fonts noto-fonts-emoji ttf-font-awesome nerd-fonts papirus-icon-theme bibata-cursor-theme-bin ttf-rubik-vf ttf-material-symbols-variable-git python-materialyoucolor ttf-roboto inter-font
+paru -S --needed sddm-sugar-candy-git google-chrome yay libnotify hyprpolkitagent
 echo "packages installed"
 
 # 2. symlink dotfiles using stow
@@ -43,13 +44,15 @@ if [ -d "$DOTDIR" ]; then
     # --- Part A: Handle ~/.config (from ~/dotfiles/config) ---
     if [ -d "$CONFIG_SRC" ]; then
         echo "🔗 processing configs..."
-        mkdir -p "$HOME/.config"
+        mkdir -p "$HOME/.config/environment.d" "$HOME/.config/systemd/user"
 
         # Backup existing configs to avoid stow conflicts
         # This checks: if a folder exists in .config AND in your dotfiles, but isn't a link yet -> backup it
         for folder in "$CONFIG_SRC"/*; do
             name=$(basename "$folder")
             target="$HOME/.config/$name"
+            # These directories also hold configuration from other applications.
+            case "$name" in environment.d|systemd) continue ;; esac
             if [ -d "$target" ] && [ ! -L "$target" ]; then
                 echo "⚠️ backuping existing config: $target -> $target.backup"
                 mv "$target" "$target.backup"
@@ -58,7 +61,7 @@ if [ -d "$DOTDIR" ]; then
 
         # Apply stow for configs
         # -d: source dir, -t: target dir, .: stow everything inside source
-        stow -v -d "$CONFIG_SRC" -t "$HOME/.config" .
+        stow -v --ignore='^user-dirs\.dirs$' -d "$DOTDIR" -t "$HOME/.config" config
     else
         echo "ℹ️ directory $CONFIG_SRC not found, skipping config linking"
     fi
@@ -95,7 +98,12 @@ else
     echo "❌ dotfiles folder not found at $DOTDIR, skipping linking"
 fi
 
-
+theme=/etc/sddm.conf.d/theme.conf
+if ! cmp -s "$DOTDIR/etc/sddm.conf.d/theme.conf" "$theme"; then
+    sudo install -Dm644 --backup=numbered "$DOTDIR/etc/sddm.conf.d/theme.conf" "$theme"
+fi
+# Enable it for the next login, including installs run before a user bus exists.
+systemctl --user --root=/ enable google-chrome-update.timer
 
 # 3. set up keyboard layouts
 sudo mkdir -p /etc/X11/xorg.conf.d/
