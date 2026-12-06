@@ -60,7 +60,7 @@ if [ -d "$DOTDIR" ]; then
         done
 
         # Create the directories before XDG checks them at login.
-        mkdir -p "$HOME"/{desktop,downloads,documents,music,pictures,videos,templates,public,Projects}
+        mkdir -p "$HOME"/{desktop,downloads,documents,music,pictures,videos,templates,public,code}
         user_dirs="$HOME/.config/user-dirs.dirs"
         if [[ ! "$user_dirs" -ef "$CONFIG_SRC/user-dirs.dirs" ]]; then
             ln -srT --force --backup=numbered "$CONFIG_SRC/user-dirs.dirs" "$user_dirs"
