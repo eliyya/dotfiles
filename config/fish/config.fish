@@ -94,10 +94,7 @@ zoxide init fish | source
 
 # pnpm
 set -gx PNPM_HOME "/home/eli/.local/share/pnpm"
-if not string match -q -- $PNPM_HOME $PATH
-  set -gx PATH "$PNPM_HOME" $PATH
+if not string match -q -- "$PNPM_HOME/bin" $PATH
+  set -gx PATH "$PNPM_HOME/bin" $PATH
 end
 # pnpm end
-
-# opencode
-fish_add_path /home/eli/.opencode/bin

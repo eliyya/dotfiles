@@ -19,7 +19,6 @@
   "modules-right": [
     "tray",
     "hyprland/language",
-    "battery",
     "network",
     "pulseaudio",
     "clock",
@@ -141,18 +140,18 @@
     "format-es": "es"
   },
   "battery": {
-    "bat": "BAT1",
+    "bat": "BAT0",
     "interval": 60,
     "states": {
       "warning": 30,
       "critical": 15
     },
     "events": {
-      "on-discharging-warning": "notify-send -u normal 'low battery' 'you have less then 30% battery left'",
-      "on-discharging-critical": "notify-send -u normal 'very low battery' 'you have less then 15% battery left'"
+      "on-discharging-warning": "notify-send -a Batería -i battery-low -u normal 'Batería baja' 'Queda un 30 % de batería o menos.'",
+      "on-discharging-critical": "notify-send -a Batería -i battery-caution -u critical 'Batería crítica' 'Queda un 15 % o menos. Conecta el cargador.'"
     },
     "format": "{icon} {capacity}%",
-    "format-charging": "{icon} ",
+    "format-charging": "{icon}  {capacity}%",
     "tooltip-format": "time left: {time}",
     "on-click": "control --battery",
     "format-icons": {
