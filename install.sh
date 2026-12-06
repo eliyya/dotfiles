@@ -59,9 +59,13 @@ if [ -d "$DOTDIR" ]; then
             fi
         done
 
-        # Apply stow for configs
-        # -d: source dir, -t: target dir, .: stow everything inside source
-        stow -v --ignore='^user-dirs\.dirs$' -d "$DOTDIR" -t "$HOME/.config" config
+        # Create the directories before XDG checks them at login.
+        mkdir -p "$HOME"/{desktop,downloads,documents,music,pictures,videos,templates,public,Projects}
+        user_dirs="$HOME/.config/user-dirs.dirs"
+        if [[ ! "$user_dirs" -ef "$CONFIG_SRC/user-dirs.dirs" ]]; then
+            ln -srT --force --backup=numbered "$CONFIG_SRC/user-dirs.dirs" "$user_dirs"
+        fi
+        stow -v -d "$DOTDIR" -t "$HOME/.config" config
     else
         echo "ℹ️ directory $CONFIG_SRC not found, skipping config linking"
     fi
